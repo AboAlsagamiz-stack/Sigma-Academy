@@ -218,8 +218,252 @@ a{color:var(--cyan)}button,input,select{font:inherit}button{cursor:pointer}
         <p class="muted" data-ar="اختبار للتحقق من المفاهيم الحاكمة عبر الوحدات الـ 12 مع بيان التفسير الهندسي لكل إجابة." data-en="Check core concepts across all 12 units with engineering rationale for each question.">اختبار للتحقق من المفاهيم الحاكمة عبر الوحدات الـ 12 مع بيان التفسير الهندسي لكل إجابة.</p>
       </div>
     </div>
-    <div class="card quiz" id="quiz"></div>
+    div class="card quiz" id="quiz"></div>
   </section>
 
   <section class="section wrap">
-    <div class="notic
+    <div class="notice">
+      <strong data-ar="تنبيه مهني وسلامة" data-en="Professional & safety notice">تنبيه مهني وسلامة</strong>
+      <div data-ar="المحتوى تعليمي ولا يحل محل التصميم المعتمد أو تقييم المخاطر أو إجراءات العزل والتصاريح (LOTO / PTW) أو تعليمات المصنع. أعمال الجهد المتوسط والعالي والاختبارات والتشغيل يجب أن ينفذها أشخاص مؤهلون ومصرح لهم وفق الكود المحلي وإجراءات الموقع." data-en="This material is educational and does not replace approved design, risk assessment, LOTO/PTW isolation procedures, or manufacturer instructions. MV/HV work, testing and commissioning must be performed by qualified and authorized personnel under local codes and site procedures.">المحتوى تعليمي ولا يحل محل التصميم المعتمد أو تقييم المخاطر أو إجراءات العزل والتصاريح (LOTO / PTW) أو تعليمات المصنع. أعمال الجهد المتوسط والعالي والاختبارات والتشغيل يجب أن ينفذها أشخاص مؤهلون ومصرح لهم وفق الكود المحلي وإجراءات الموقع.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <strong>⚡ Sigma Academy</strong> · <span data-ar="منصة تعليمية وتطبيقية للهندسة الكهربائية والتشغيل والصيانة وإدارة المرافق" data-en="Learning & applied platform for electrical engineering, O&M and facility management">منصة تعليمية وتطبيقية للهندسة الكهربائية والتشغيل والصيانة وإدارة المرافق</span>
+    <div style="margin-top:8px">© <span id="year"></span> Sigma Academy. <span data-ar="جميع الحقوق محفوظة." data-en="All rights reserved.">جميع الحقوق محفوظة.</span></div>
+  </div>
+</footer>
+
+<script>
+const curriculum=[
+['U01','أساسيات الهندسة الكهربائية','Electrical Engineering Fundamentals','📐',[
+['أساسيات الكهرباء','Electrical Fundamentals','الشحنة، الجهد، التيار، المقاومة، الطاقة والقدرة ووحدات القياس.','Charge, voltage, current, resistance, energy, power and units.'],
+['قوانين الدوائر الكهربائية','Electrical Circuit Laws','قانون أوم وقانونا كيرشوف وتحليل الدوائر البسيطة.','Ohm’s law, Kirchhoff’s laws and basic circuit analysis.'],
+['أنظمة التيار المتردد والمستمر','AC & DC Systems','خصائص AC وDC، التردد، القيمة الفعالة، الطور والموجات.','AC/DC characteristics, frequency, RMS, phase and waveforms.'],
+['أنظمة أحادية وثلاثية الطور','Single & Three-Phase Systems','جهد الخط والطور، التوصيل نجمة/دلتا، واتزان الأحمال.','Line/phase voltage, star/delta connections and load balance.'],
+['القدرة الكهربائية ومثلث القدرة','Electrical Power & Power Triangle','القدرة الفعالة وغير الفعالة والظاهرية ومعامل القدرة.','Active, reactive and apparent power and power factor.'],
+['القياسات وأجهزة الاختبار','Electrical Measurements & Instruments','الملتيميتر، Clamp Meter، Power Analyzer، ودقة القياس.','Multimeters, clamp meters, power analyzers and measurement accuracy.']]],
+['U02','المكونات الكهربائية والحماية','Electrical Components & Protection','🛡️',[
+['مكونات الدوائر الكهربائية','Electrical Circuit Components','المقاومات والمكثفات والملفات وأجهزة الفصل والتوصيل.','Resistors, capacitors, inductors and switching devices.'],
+['المحولات وقواطع الدوائر','Transformers & Circuit Breakers','مبادئ المحولات والقواطع وبياناتها المقننة.','Transformer and circuit-breaker principles and ratings.'],
+['حماية زيادة التيار','Overcurrent Protection','الحمل الزائد والقصر ومنحنيات الفصل واختيار الحماية.','Overload, short circuit, trip curves and protection selection.'],
+['مرحلات الحماية','Protective Relays','وظائف المرحلات، CT/VT، إعدادات الحماية والاختبارات.','Relay functions, CT/VT, protection settings and testing.'],
+['تنسيق وانتقائية الحماية','Protection Coordination & Selectivity','التنسيق الزمني والتياري والانتقائية وحدودها.','Time/current coordination, selectivity and limitations.'],
+['لوحات التوزيع الكهربائية','Electrical Distribution Boards','MDB/SMDB/DB، مكونات اللوحات، الترقيم والتوثيق.','MDB/SMDB/DB, panel components, labeling and documentation.']]],
+['U03','المحركات وأنظمة التحكم','Electrical Motors & Control Systems','⚙️',[
+['أساسيات المحركات الكهربائية','Electrical Motor Fundamentals','المحركات الحثية، المجال الدوار، العزم والانزلاق.','Induction motors, rotating field, torque and slip.'],
+['تحليل لوحة بيانات المحرك','Motor Nameplate Analysis','القدرة والجهد والتيار والتردد والتوصيل ودرجة الحماية.','Power, voltage, current, frequency, connection and IP rating.'],
+['طرق بدء تشغيل المحركات','Motor Starting Methods','DOL، Star-Delta، Soft Starter، وVFD ومقارنة التطبيقات.','DOL, star-delta, soft starters and VFD application comparison.'],
+['التحكم في المحركات وعكس الحركة','Motor Control & Forward-Reverse','دوائر القوى والتحكم والإنترلوك والتتابع الآمن.','Power/control circuits, interlocks and safe sequencing.'],
+['مغيرات السرعة VFD','Variable Frequency Drives (VFD)','مبدأ التشغيل، الإعدادات، الحمايات، التوافقيات والتطبيق.','Operating principle, parameters, protection, harmonics and application.'],
+['حماية المحركات واستكشاف الأعطال','Motor Protection & Troubleshooting','الحمل الزائد وفقدان الطور والعزل والاهتزاز وRCA.','Overload, phase loss, insulation, vibration and root-cause analysis.']]],
+['U04','المحولات وتوليد الطاقة','Transformers & Power Generation','🔌',[
+['أساسيات المحولات','Transformer Fundamentals','التركيب ومبدأ الحث ونسب التحويل ومجموعات التوصيل.','Construction, induction, transformation ratios and vector groups.'],
+['اختيار المحولات وتحميلها','Transformer Selection & Loading','تقدير الحمل، معامل الطلب، التبريد، التحميل والاحتياطي.','Load estimation, demand, cooling, loading and spare capacity.'],
+['اختبارات المحولات والتشغيل','Transformer Testing & Commissioning','IR/PI/TTR ومقاومة الملفات والفحوصات قبل التغذية.','IR/PI/TTR, winding resistance and pre-energization checks.'],
+['أساسيات مولدات الديزل','Diesel Generator Fundamentals','المحرك، المولد، AVR، Governor، ATS وأنظمة الوقود.','Engine, alternator, AVR, governor, ATS and fuel systems.'],
+['تحجيم المولدات وتقييم الأحمال','Generator Sizing & Load Assessment','kW/kVA، معامل القدرة، بدء المحركات، التتابع والتحميل.','kW/kVA, power factor, motor starting, sequencing and loading.'],
+['الطاقة الاحتياطية وتشغيل المولدات','Emergency Power & Generator Operation','التشغيل التلقائي، اختبارات التحويل، الأحمال الحرجة والتوثيق.','Automatic operation, transfer tests, critical loads and records.']]],
+['U05','شبكات الجهد المتوسط والمنخفض','MV & LV Distribution Networks','🏭',[
+['أنظمة توزيع الطاقة','Power Distribution Systems','بنية الشبكات ومسارات التغذية ومخططات SLD.','Network architecture, supply paths and single-line diagrams.'],
+['المحطات الكهربائية','Electrical Substations','مكونات المحطات والمحولات والقواطع والحماية والتأريض.','Substation equipment, transformers, breakers, protection and earthing.'],
+['شبكات الجهد المتوسط','MV Networks','Radial وOpen Ring وRMU وحماية المغذيات.','Radial and normally-open ring systems, RMUs and feeder protection.'],
+['شبكات الجهد المنخفض','LV Networks','MDB/SMDB/DB وBusduct والمغذيات وتقسيم الأحمال.','MDB/SMDB/DB, busducts, feeders and load distribution.'],
+['أنظمة التأريض','Earthing & Grounding Systems','TN-S وTN-C-S وTT وIT وربط الأجزاء والحماية من الصدمة.','TN-S, TN-C-S, TT and IT systems, bonding and shock protection.'],
+['جودة الطاقة وموثوقية التغذية','Power Quality & Supply Reliability','هبوط الجهد والتوافقيات وعدم الاتزان والانقطاعات.','Voltage drop, harmonics, unbalance and supply interruptions.']]],
+['U06','التصميم والحسابات الهندسية','Electrical Design & Engineering Calculations','🧮',[
+['تقدير الأحمال الكهربائية','Electrical Load Estimation','Connected Load وDemand وDiversity وعوامل التزامن.','Connected load, demand, diversity and coincidence factors.'],
+['حسابات تحجيم الكابلات','Cable Sizing Calculations','Ampacity، Derating، هبوط الجهد، تحمل القصر وطريقة التركيب.','Ampacity, derating, voltage drop, short-circuit withstand and installation.'],
+['حسابات تيارات القصر','Short-Circuit Calculations','ممانعة المصدر والمحولات ومستويات الأعطال ونقطة الحساب.','Source/transformer impedance, fault levels and calculation points.'],
+['اختيار القواطع والحماية','Breaker & Protection Selection','In وIz وIcu وIcs والتنسيق والتحقق من شروط الحماية.','In, Iz, Icu, Ics, coordination and protective-device verification.'],
+['تحجيم المحولات والمولدات','Transformer & Generator Sizing','kVA، الأحمال المتزامنة، بدء المحركات، PF والاحتياطي.','kVA, coincident loads, motor starting, PF and capacity margin.'],
+['وثائق التصميم الكهربائي','Electrical Design Documentation','SLD وLoad Schedule وCable Schedule وBOQ والمواصفات.','SLDs, load/cable schedules, BOQs and specifications.']]],
+['U07','السلامة وإدارة المخاطر الكهربائية','Electrical Safety & Risk Management','⚠️',[
+['أساسيات السلامة الكهربائية','Electrical Safety Fundamentals','الصعق والحروق والقوس الكهربائي والحريق ومصادر الخطر.','Shock, burns, arc events, fire and hazard sources.'],
+['تقييم المخاطر الكهربائية','Electrical Risk Assessment','Hazard Identification وRisk Matrix وJSA وضوابط التحكم.','Hazard identification, risk matrix, JSA and control hierarchy.'],
+['القفل ووضع البطاقات LOTO','Lockout Tagout (LOTO)','تحديد مصادر الطاقة والعزل والقفل والتحقق من انعدام الجهد.','Energy-source identification, isolation, locking and absence-of-voltage verification.'],
+['القوس الكهربائي Arc Flash وArc Blast','Arc Flash & Arc Blast','Incident Energy، حدود الاقتراب، ملصقات اللوحات وPPE.','Incident energy, approach boundaries, labels and PPE.'],
+['معدات الوقاية الشخصية الكهربائية','Electrical PPE','اختيار وفحص القفازات والملابس والأدوات وحدود الاستخدام.','Selection and inspection of gloves, clothing, tools and limitations.'],
+['تصاريح العمل والعمل الآمن','PTW & Safe Electrical Work','PTW، switching، energization، الاستجابة للطوارئ والتسليم.','PTW, switching, energization, emergency response and handback.']]],
+['U08','الاختبارات والتشغيل واستكشاف الأعطال','Testing, Commissioning & Troubleshooting','🧪',[
+['أساسيات الاختبارات الكهربائية','Electrical Testing Fundamentals','أجهزة الاختبار والمعايرة وإجراءات العمل وسجلات النتائج.','Test instruments, calibration, procedures and result records.'],
+['اختبارات الكابلات','Cable Testing','IR والاستمرارية وVLF واختبار الغلاف وفق نوع الكابل.','IR, continuity, VLF and sheath testing as applicable to cable type.'],
+['اختبارات المحولات','Transformer Testing','IR/PI وTTR ومقاومة الملفات والاختبارات الخاصة بالمعدة.','IR/PI, TTR, winding resistance and equipment-specific tests.'],
+['اختبارات القواطع والمرحلات','Breaker & Relay Testing','Contact Resistance وTiming وPrimary/Secondary Injection.','Contact resistance, timing and primary/secondary injection.'],
+['التشغيل الأولي والتغذية','Commissioning & Energization','Pre-commissioning، functional tests، checklists والتسليم.','Pre-commissioning, functional tests, checklists and handover.'],
+['استكشاف الأعطال وتحليل السبب الجذري','Troubleshooting & Root Cause Analysis','Fault finding، جمع الأدلة، RCA والإجراءات التصحيحية.','Fault finding, evidence collection, RCA and corrective actions.']]],
+['U09','إدارة التشغيل والصيانة','Operation & Maintenance Management','🛠️',[
+['أساسيات إدارة الصيانة','Maintenance Management Fundamentals','مفهوم الصيانة واستراتيجياتها وأهداف إدارة الأصول.','Maintenance concepts, strategies and asset-management objectives.'],
+['الصيانة الوقائية والتنبؤية','Preventive & Predictive Maintenance','التمييز بين PM وPdM وCBM وربطها بحالة الأصل.','Distinguish PM, PdM and CBM and link them to asset condition.'],
+['الصيانة التصحيحية وإدارة الأعطال','Corrective & Breakdown Maintenance','إدارة البلاغات والأعطال والإصلاح واستعادة الخدمة.','Work requests, breakdown response, repair and service restoration.'],
+['تخطيط وجدولة الصيانة','Maintenance Planning & Scheduling','Work Orders والموارد والعمالة والمواد وأولويات العمل.','Work orders, resources, labor, materials and work prioritization.'],
+['مؤشرات أداء الصيانة','Maintenance KPIs & Performance Analysis','MTBF وMTTR وAvailability وPPM Compliance وBacklog.','MTBF, MTTR, availability, PPM compliance and backlog.'],
+['أنظمة CMMS وتوثيق الصيانة','CMMS & Maintenance Documentation','Asset Register وسجلات الأصول وأوامر العمل والتقارير.','Asset registers, work-order histories and maintenance reports.']]],
+['U10','إدارة المرافق والعقود','Facility & Contract Management','🏢',[
+['أساسيات إدارة المرافق','Facility Management Fundamentals','دورة حياة المبنى والخدمات الأساسية وإدارة الأصول.','Building lifecycle, core services and asset management.'],
+['أنظمة MEP في إدارة المرافق','MEP Systems in Facility Management','إدارة أنظمة الكهرباء والتكييف والسباكة والحريق.','Management of electrical, HVAC, plumbing and fire systems.'],
+['تشغيل المرافق وتقديم الخدمات','Facility Operations & Service Delivery','التشغيل اليومي ومستويات الخدمة والاستجابة للبلاغات.','Daily operations, service levels and request response.'],
+['إدارة العقود واتفاقيات SLA','Contract & SLA Management','نطاق العمل والالتزامات وSLA وKPI وKRI.','Scope, obligations, SLA, KPI and KRI.'],
+['إدارة المقاولين والموردين','Contractor & Vendor Management','التأهيل والتقييم ومتابعة الأداء والمستخلصات والتغيير.','Prequalification, evaluation, performance, invoices and variations.'],
+['تدقيق المرافق والامتثال','Facility Audits & Compliance','التفتيش والامتثال وتقارير الحالة وخطط التحسين.','Inspections, compliance, condition reports and improvement plans.']]],
+['U11','المشروعات والتطبيقات الهندسية','Engineering Projects & Practical Applications','📋',[
+['إدارة المشروعات الكهربائية','Electrical Project Management','النطاق والوقت والتكلفة والجودة والمخاطر وأصحاب المصلحة.','Scope, schedule, cost, quality, risk and stakeholders.'],
+['الرسومات والوثائق الهندسية','Engineering Drawings & Technical Documents','SLD وShop Drawings وAs-Built والرموز والمراجعات.','SLDs, shop drawings, as-builts, symbols and revisions.'],
+['جداول الكميات والمواصفات واعتماد المواد','BOQ, Specifications & Material Submittals','BOQ والمواصفات الفنية وMaterial Submittals والاعتمادات.','BOQs, technical specifications, material submittals and approvals.'],
+['تنفيذ الموقع وضبط الجودة','Site Execution & Quality Control','Method Statements وITP وIR وNCR والفحص والاستلام.','Method statements, ITPs, inspection requests and NCRs.'],
+['الاختبارات والتسليم وإغلاق المشروع','Testing, Handover & Project Closeout','Punch List وO&M Manuals وAs-Built وملفات التسليم.','Punch lists, O&M manuals, as-builts and closeout dossiers.'],
+['دراسات حالة هندسية تطبيقية','Practical Engineering Case Studies','حالات المحولات والمولدات والكابلات واللوحات وتحليل القرار.','Transformer, generator, cable and switchboard cases and decisions.']]],
+['U12','الهندسة المتقدمة والتطوير المهني','Advanced Engineering & Professional Development','🚀',[
+['أنظمة القدرة المتقدمة','Advanced Power Systems','Load Flow وFault Analysis وStability وافتراضات النمذجة.','Load flow, fault analysis, stability and modeling assumptions.'],
+['جودة الطاقة وإدارة الطاقة','Power Quality & Energy Management','Harmonics وPF وEnergy Audits وكفاءة الطاقة.','Harmonics, power factor, energy audits and efficiency.'],
+['المعايير والأكواد الكهربائية','Electrical Standards & Codes','IEC وIEEE وNEC وNFPA وحدود التطبيق والإصدارات.','IEC, IEEE, NEC and NFPA scope, applicability and editions.'],
+['الحماية المتقدمة والأتمتة','Advanced Protection & Automation','Protection Schemes وSelectivity وSCADA وAutomation.','Protection schemes, selectivity, SCADA and automation.'],
+['القيادة الهندسية وإدارة الفرق','Engineering Leadership & Team Management','القيادة الفنية واتخاذ القرار وإدارة الأداء والتواصل.','Technical leadership, decisions, performance and communication.'],
+['التطوير المهني والمسار الوظيفي','Professional Development & Career Path','الشهادات المهنية والسيرة الذاتية والمقابلات والتعلم المستمر.','Professional credentials, CVs, interviews and continuous learning.']]]
+];
+
+const resources=[
+['نماذج الصيانة الوقائية لجميع الأصول والفترات','PPM checklists for assets and frequencies','assets/resources/نماذج الصيانة الوقائية المستقلة لجميع الأصول والفترات (ملف مجمع للطباعة والتوزيع) (1).pdf'],
+['رحلة الكهرباء من محطة التوليد إلى مفتاح الإنارة','Power journey: generation to lighting','assets/resources/رحلة الكهرباء - من محطة التوليد إلى مفتاح الإنارة.pdf'],
+['Power Journey Carousel','Power journey learning carousel','assets/resources/power-journey-carousel (1).pdf'],
+['مولدات الديزل – مادة تعليمية','Diesel generators learning material','assets/resources/generators-linkedin-carousel (1).pdf'],
+['حسابات تحجيم الكابلات','Cable sizing calculations','assets/resources/cable-sizing-carousel.pdf'],
+['المحركات والحمايات','Motors and protection','assets/resources/ملف المحركات والحمايات.pdf']
+];
+
+const sdStates=[
+  {ar:'[0] وضع الاستعداد:\n- القاطع الرئيسي Q1 وقاطع التحكم Q2 مغلقان.\n- الكونتاكتورات KM1 (Main) و KM2 (Delta) و KM3 (Star) مفتوحة.\n- المحرك متوقف ولمبة البيان الحمراء (Stop) مضاءة.',en:'[0] Standby:\n- Q1 & Q2 closed.\n- KM1, KM2, KM3 open.\n- Motor stopped; Red pilot ON.',ladder:'|--[I0.2 NC]--+--[I0.0 NO]--+--(Q0.0 KM1)--|\n|             +--[Q0.0 NO]--+              |\n|--[Q0.0]--[T1 NC]--[Q0.1 NC]--(Q0.2 KM3)--|\n|--[Q0.0]--[T1 NO]--[Q0.2 NC]--(Q0.1 KM2)--|'},
+  {ar:'[1] لحظة الضغط على Start وتكوين اللاتش:\n- يمر التيار عبر F1 NC و Stop NC و Start NO إلى ملف KM1.\n- يغلق تلامس التعويض KM1 (13-14) ليثبت التغذية (Self-Latch) بعد رفع اليد عن Start.',en:'[1] Start & Self-Latching:\n- Current energizes KM1 coil via F1 NC and Stop NC.\n- Auxiliary contact KM1 (13-14) closes to maintain latch.',ladder:'|--[I0.2 NC]--+--[I0.0 X]---+--(Q0.0 KM1*)--|\n|             +--[Q0.0 *]---+               |\n|--[Q0.0 *]--[T1 NC]--[Q0.1 NC]--(Q0.2 KM3*)|\n|--[Q0.0 *]--[T1 NO]--[Q0.2 NC]--(Q0.1 KM2)-|'},
+  {ar:'[2] مرحلة الإقلاع نجمة (Star - 230V/phase):\n- يعمل KM1 + KM3 + التايمر KT1.\n- تُقصر أطراف الملفات (U2-V2-W2) وينخفض تيار البدء إلى ثلث تيار الدلتا (1/3 I_DOL).',en:'[2] Star Starting (230V/phase):\n- KM1 + KM3 + Timer KT1 energized.\n- Winding ends (U2-V2-W2) shorted; starting current reduced to 1/3.',ladder:'|  ACTIVE: Q0.0 (KM1) + Q0.2 (KM3) + T1     |\n|  MOTOR WINDINGS: W2-U2-V2 SHORTED (STAR)  |\n|  PHASE VOLTAGE = V_line / sqrt(3) = 230V  |'},
+  {ar:'[3] التحويل إلى دلتا (Delta - 400V/phase):\n- بعد انتهاء زمن التايمر KT1 يفتح تلامس Star ويفصل KM3.\n- يغلق الإنترلوك المزدوج وتُغذى الملفات بجهد الخط الكامل 400V عبر KM1 + KM2.',en:'[3] Delta Running (400V/phase):\n- Timer KT1 times out, dropping KM3 (Star).\n- Interlock clears and KM2 (Delta) closes for full 400V operation.',ladder:'|  ACTIVE: Q0.0 (KM1) + Q0.1 (KM2)          |\n|  MOTOR WINDINGS: U1-W2, V1-U2, W1-V2      |\n|  PHASE VOLTAGE = V_line = 400V (FULL)     |'}
+];
+
+let lang='ar';
+const completed=new Set(JSON.parse(localStorage.getItem('sigma-progress')||'[]'));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function renderModules(){
+  const q=$('#search').value.trim().toLowerCase(),filter=$('#moduleFilter').value;
+  $('#modules').innerHTML=curriculum.map(m=>{
+    const visibleLessons=m[4].map((l,li)=>({l,li})).filter(({l})=>(filter==='all'||filter===m[0])&&(!q||[m[0],m[1],m[2],...l].join(' ').toLowerCase().includes(q)));
+    if((filter!=='all'&&filter!==m[0])||(q&&!visibleLessons.length&&!([m[0],m[1],m[2]].join(' ').toLowerCase().includes(q))))return '';
+    const done=m[4].filter((_,li)=>completed.has(m[0]+'-'+li)).length;
+    return `<details class="module" ${q||filter===m[0]?'open':''}><summary><span class="num">${m[0]}</span><span class="module-title"><strong>${lang==='ar'?esc(m[1]):esc(m[2])}</strong><small>${lang==='ar'?esc(m[2]):esc(m[1])}</small></span><span class="count">${done}/6</span></summary><div class="progress"><span style="width:${done/6*100}%"></span></div><div class="lessons">${visibleLessons.map(({l,li})=>{const key=m[0]+'-'+li;return `<label class="lesson"><input type="checkbox" data-key="${key}" ${completed.has(key)?'checked':''}><span class="lesson-content"><span class="lesson-code">${key}</span><strong>${lang==='ar'?esc(l[0]):esc(l[1])}</strong><small>${lang==='ar'?esc(l[1]):esc(l[0])} · ${lang==='ar'?esc(l[2]):esc(l[3])}</small></span></label>`}).join('')}</div></details>`;
+  }).join('')||`<p class="muted">${lang==='ar'?'لا توجد نتائج مطابقة.':'No matching lessons.'}</p>`;
+  $('#modules').querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',()=>{
+    c.checked?completed.add(c.dataset.key):completed.delete(c.dataset.key);
+    localStorage.setItem('sigma-progress',JSON.stringify([...completed]));
+    renderModules();
+  }));
+  $('#progressText').textContent=Math.round(completed.size/72*100)+'%';
+}
+
+function calcPfc(){
+  const kw=Math.max(1,+$('#pfcKw').value||250);
+  const pf1=Math.min(0.99,Math.max(0.4,+$('#pfcOld').value||0.74));
+  const pf2=Math.min(1,Math.max(pf1,+$('#pfcNew').value||0.95));
+  const s1=kw/pf1, s2=kw/pf2;
+  const kvar=kw*(Math.tan(Math.acos(pf1))-Math.tan(Math.acos(pf2)));
+  $('#outS1').textContent=s1.toFixed(1)+' kVA';
+  $('#outS2').textContent=s2.toFixed(1)+' kVA';
+  $('#outKvar').textContent=kvar.toFixed(1)+' kVAR';
+  $('#outSave').textContent=(s1-s2).toFixed(1)+' kVA';
+}
+
+function renderSd(idx=0){
+  const st=sdStates[idx]||sdStates[0];
+  $('#sdText').textContent=lang==='ar'?st.ar:st.en;
+  $('#sdLadder').textContent=st.ladder;
+}
+
+function calcCable(){
+  const kw=Math.max(1,+$('#cbKw').value||75);
+  const len=Math.max(1,+$('#cbLen').value||85);
+  const area=+$('#cbSize').value||50;
+  const ib=(kw*1000)/(Math.sqrt(3)*400*0.85);
+  const breakers=[16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,630];
+  const inBrk=breakers.find(b=>b>=ib)||630;
+  const vd=(Math.sqrt(3)*ib*len*(0.0185/area)*0.85);
+  const vdPct=(vd/400)*100;
+  $('#cbIb').textContent=ib.toFixed(1)+' A';
+  $('#cbIn').textContent=inBrk+' A';
+  $('#cbVd').textContent=vdPct.toFixed(2)+' %';
+  $('#cbStatus').textContent=vdPct<=3?(lang==='ar'?'مقبول ≤ 3%':'OK ≤ 3%'):(lang==='ar'?'مرتفع > 3%':'High > 3%');
+  $('#cbStatus').style.color=vdPct<=3?'var(--green)':'var(--red)';
+}
+
+function calcKpi(){
+  const hrs=Math.max(1,+$('#kpiHours').value||720);
+  const faults=Math.max(0,+$('#kpiFaults').value||0);
+  const down=Math.max(0,+$('#kpiDown').value||0);
+  const up=Math.max(0,hrs-down);
+  const mtbf=faults>0?(up/faults):up;
+  const mttr=faults>0?(down/faults):0;
+  const avail=(up/hrs)*100;
+  $('#outMtbf').textContent=mtbf.toFixed(1)+' hrs';
+  $('#outMttr').textContent=mttr.toFixed(2)+' hrs';
+  $('#outAvail').textContent=avail.toFixed(2)+' %';
+  $('#outRating').textContent=avail>=99?(lang==='ar'?'ممتاز ≥ 99%':'Excellent ≥ 99%'):(lang==='ar'?'يحتاج تحسين':'Needs Review');
+}
+
+function renderResources(){
+  $('#resourceList').innerHTML=resources.map(r=>`<div class="resource"><span>📄 <strong>${lang==='ar'?esc(r[0]):esc(r[1])}</strong><small>${lang==='ar'?esc(r[1]):esc(r[0])}</small></span><a href="${encodeURI(r[2])}" target="_blank" rel="noopener">${lang==='ar'?'فتح PDF':'Open PDF'} ↗</a></div>`).join('');
+}
+
+const questions=[
+  {ar:'ما العلاقة الصحيحة بين تيار الحمل Ib وتيار القاطع In وسعة الكابل المصححة Iz في قاعدة التنسيق القياسية؟',en:'Which is the standard coordination relationship between load current Ib, breaker rating In and corrected cable ampacity Iz?',opts:['Ib ≤ In ≤ Iz','Iz ≤ In ≤ Ib','In ≤ Ib ≤ Iz'],ans:0,why:'يجب أن يتحمل القاطع تيار الحمل المستمر ويحمي الكابل قبل تجاوز سعته الحرارية Iz.',whyEn:'The breaker must carry continuous load Ib while protecting the cable before exceeding Iz.'},
+  {ar:'في محرك ثلاثي الطور يبدأ بنجمة (Star) ثم يتحول إلى دلتا (Delta)، ما نسبة تيار البدء في حالة Star مقارنة بـ DOL؟',en:'In a Star-Delta starter, what is the starting current ratio compared to Direct-On-Line (DOL)?',opts:['1/3 (حوالي 33%)','1/2 (50%)','نفس تيار DOL'],ans:0,why:'ينخفض جهد الطور إلى 1/√3 وبالتالي ينخفض تيار الخط المسحوب إلى ثلث تيار الدلتا.',whyEn:'Phase voltage drops by 1/√3, reducing line starting current to one-third of DOL.'},
+  {ar:'هل يكفي ارتفاع نسبة الالتزام بالصيانة الوقائية (PPM Compliance) وحدها للحكم بكفاءة الصيانة؟',en:'Is high PPM Compliance alone sufficient to prove maintenance effectiveness?',opts:['نعم دائماً','لا، يجب ربطها بانخفاض الأعطال الطارئة وتحسن MTBF','حسب حجم المبنى'],ans:1,why:'قد تُنفذ نماذج PPM شكلياً دون معالجة الأسباب الجذرية للأعطال، لذا تُقاس مع MTBF وReactive Ratio.',whyEn:'High PPM completion without reduced breakdowns or improved MTBF indicates superficial execution.'},
+  {ar:'ما الفرق الجوهري بين دراسة جودة الطاقة (Power Quality) وكفاءة الطاقة (Energy Efficiency)؟',en:'What is the core difference between Power Quality and Energy Efficiency?',opts:['لا يوجد فرق','Power Quality تعالج تشوه الموجة واستقرار الجهد، بينما Energy Efficiency تخفض استهلاك kWh','كلاهما يخص معامل القدرة فقط'],ans:1,why:'جودة الطاقة تركز على Harmonics وVoltage Sag/Swell، أما كفاءة الطاقة فتركز على تقليل الطاقة المستهلكة لنفس المخرج.',whyEn:'Power quality addresses waveform distortion and voltage stability; energy efficiency reduces kWh consumption.'},
+  {ar:'ما الغرض الأساسي من تطبيق إجراء LOTO قبل الصيانة الكهربائية؟',en:'What is the primary purpose of LOTO before electrical maintenance?',opts:['تسريع التشغيل','منع إعادة التغذية غير المقصودة والتحقق من انعدام الجهد','قياس مقاومة التأريض'],ans:1,why:'يشمل تحديد مصادر الطاقة وعزلها وقفلها ووضع البطاقات والتحقق من انعدام الجهد قبل لمس الأجزاء الحية.',whyEn:'LOTO isolates, locks, tags energy sources and verifies absence of voltage before work begins.'}
+];
+
+function renderQuiz(){
+  $('#quiz').innerHTML=questions.map((q,i)=>`<div class="q"><strong>${i+1}. ${lang==='ar'?q.ar:q.en}</strong>${q.opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}<p class="muted hidden" id="why${i}">${lang==='ar'?q.why:q.whyEn}</p></div>`).join('')+`<button class="btn primary" id="grade" type="button">${lang==='ar'?'تصحيح الإجابات':'Grade answers'}</button> <strong id="score" aria-live="polite" style="margin-inline-start:12px"></strong>`;
+  $('#grade').onclick=()=>{
+    let score=0;
+    questions.forEach((q,i)=>{
+      const v=document.querySelector(`input[name=q${i}]:checked`);
+      if(v&&+v.value===q.ans)score++;
+      $('#why'+i).classList.remove('hidden');
+    });
+    $('#score').textContent=lang==='ar'?`النتيجة: ${score} / ${questions.length}`:`Score: ${score} / ${questions.length}`;
+  };
+}
+
+function setLang(next){
+  lang=next;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-ar][data-en]').forEach(el=>el.textContent=el.dataset[lang]);
+  $('#langBtn').textContent=lang==='ar'?'English':'العربية';
+  $('#search').placeholder=lang==='ar'?'ابحث في الوحدات والدروس...':'Search modules and lessons...';
+  $('#moduleFilter').options[0].text=lang==='ar'?'كل الوحدات':'All modules';
+  renderModules();renderResources();renderQuiz();calcCable();calcKpi();renderSd(0);
+}
+
+curriculum.forEach(m=>{const o=document.createElement('option');o.value=m[0];o.textContent=m[0]+' · '+m[1];$('#moduleFilter').append(o)});
+document.querySelectorAll('.tab-btn').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.lab-box').forEach(box=>box.classList.add('hidden'));
+  $('#'+btn.dataset.tab).classList.remove('hidden');
+});
+document.querySelectorAll('.sd-step').forEach(b=>b.onclick=()=>renderSd(+b.dataset.step));
+['pfcKw','pfcOld','pfcNew'].forEach(id=>$('#'+id).addEventListener('input',calcPfc));
+['cbKw','cbLen','cbSize'].forEach(id=>$('#'+id).addEventListener('input',calcCable));
+['kpiHours','kpiFaults','kpiDown'].forEach(id=>$('#'+id).addEventListener('input',calcKpi));
+$('#search').addEventListener('input',renderModules);
+$('#moduleFilter').addEventListener('change',renderModules);
+$('#expandAll').onclick=()=>document.querySelectorAll('.module').forEach(x=>x.open=true);
+$('#collapseAll').onclick=()=>document.querySelectorAll('.module').forEach(x=>x.open=false);
+$('#langBtn').onclick=()=>setLang(lang==='ar'?'en':'ar');
+$('#year').textContent=new Date().getFullYear();
+
+renderModules();renderResources();renderQuiz();calcPfc();renderSd(0);calcCable();calcKpi();
+</script>
+</body>
+</html>
